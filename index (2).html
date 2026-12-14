@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>芷均聖誕雪球村 - AI 智慧樂齡賦能中心</title>
+<style>
+  :root {
+    --bg-pine: #0A2218;
+    --bg-card: #123325;
+    --xmas-red: #D92B3A;
+    --xmas-red-light: #FF4D5E;
+    --xmas-gold: #FBBF24;
+    --xmas-cream: #FFFBEB;
+    --xmas-mint: #34D399;
+    --text-main: #FFFDF7;
+    --text-muted: #CBD5E1;
+    --border-gold: rgba(251, 191, 36, 0.45);
+    --base-font: 20px;
+  }
+
+  body.large-font {
+    --base-font: 24px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+    background: radial-gradient(circle at 50% 0%, #1B4332 0%, #0A2218 55%, #05140E 100%);
+    color: var(--text-main);
+    font-size: var(--base-font);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* 全域飄雪背景 */
+  .bg-snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(3px 3px at 50px 80px, rgba(255,255,255,0.6), transparent),
+      radial-gradient(2px 2px at 180px 160px, rgba(255,255,255,0.5), transparent),
+      radial-gradient(3px 3px at 340px 60px, rgba(251,191,36,0.45), transparent),
+      radial-gradient(2.5px 2.5px at 520px 220px, rgba(255,255,255,0.55), transparent);
+    background-size: 620px 340px;
+    z-index: 0;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 20px 20px 80px;
+  }
+
+  /* 頂部控制列 */
+  .top-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: rgba(18, 51, 37, 0.94);
+    border: 2px solid var(--border-gold);
+    border-radius: 22px;
+    padding: 16px 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  }
+
+  .brand-area {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-logo {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, var(--xmas-red), #991B1B);
+    border: 2px solid var(--xmas-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    box-shadow: 0 0 18px rgba(217, 43, 58, 0.5);
+  }
+
+  .brand-title h1 {
+    font-size: 1.32em;
+    font-weight: 900;
+    color: var(--xmas-cream);
+    letter-spacing: 0.5px;
+  }
+
+  .brand-title p {
+    font-size: 0.78em;
+    color: var(--xmas-gold);
+    font-weight: 700;
+  }
+
+  .a11y-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn {
+    min-height: 56px;
+    padding: 12px 20px;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    font-family: inherit;
+    font-size: 0.88em;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+    text-decoration: none;
+  }
+
+  .btn:active { transform: scale(0.97); }
+
+  .btn-red {
+    background: var(--xmas-red);
+    color: #FFFFFF;
+    border-color: #FCA5A5;
+    box-shadow: 0 4px 16px rgba(217, 43, 58, 0.45);
+  }
+  .btn-red:hover { background: var(--xmas-red-light); }
+
+  .btn-gold {
+    background: var(--xmas-gold);
+    color: #1F1300;
+    box-shadow: 0 4px 16px rgba(251, 191, 36, 0.4);
+  }
+  .btn-gold:hover { background: #FCD34D; }
+
+  .btn-mint {
+    background: var(--xmas-mint);
+    color: #042F1E;
+    box-shadow: 0 4px 16px rgba(52, 211, 153, 0.35);
+  }
+  .btn-mint:hover { background: #6EE7B7; }
+
+  .btn-outline {
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    border-color: rgba(251, 191, 36, 0.35);
+  }
+  .btn-outline:hover {
+    border-color: var(--xmas-gold);
+    background: rgba(251, 191, 36, 0.16);
+  }
+
+  /* AI 聖誕小精靈語音助手 */
+  .ai-companion {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    background: linear-gradient(135deg, rgba(217, 43, 58, 0.24), rgba(251, 191, 36, 0.16));
+    border: 2px solid var(--xmas-gold);
+    border-radius: 22px;
+    padding: 18px 24px;
+    margin-bottom: 28px;
+  }
+
+  .ai-avatar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 1;
+    min-width: 260px;
+  }
+
+  .ai-avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: #7F1D1D;
+    border: 3px solid var(--xmas-gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    flex-shrink: 0;
+  }
+
+  .ai-speech-label {
+    font-size: 0.78em;
+    color: var(--xmas-gold);
+    font-weight: 800;
+  }
+
+  .ai-speech-text {
+    font-size: 1.02em;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  /* 模組區塊 */
+  .module-section {
+    background: var(--bg-card);
+    border: 1.5px solid rgba(251, 191, 36, 0.28);
+    border-radius: 24px;
+    padding: 26px;
+    margin-bottom: 30px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  .module-badge {
+    display: inline-block;
+    background: rgba(217, 43, 58, 0.25);
+    color: #FECACA;
+    border: 1px solid #F87171;
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.75em;
+    font-weight: 800;
+    margin-bottom: 10px;
+  }
+
+  .section-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .section-header h2 {
+    font-size: 1.4em;
+    font-weight: 900;
+    color: var(--xmas-cream);
+    margin-bottom: 6px;
+  }
+
+  .section-header p {
+    font-size: 0.86em;
+    color: var(--text-muted);
+  }
+
+  /* ====== 主頁面：下雪聖誕水晶球 ====== */
+  .snowglobe-hero {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    align-items: center;
+    gap: 28px;
+  }
+
+  .globe-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .snowglobe-sphere {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.45) 0%, rgba(147, 197, 253, 0.22) 38%, rgba(15, 45, 75, 0.88) 100%);
+    border: 5px solid rgba(255, 255, 255, 0.65);
+    box-shadow:
+      inset 0 12px 28px rgba(255, 255, 255, 0.55),
+      inset 0 -18px 30px rgba(10, 34, 24, 0.85),
+      0 14px 35px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.2s ease;
+  }
+
+  .snowglobe-sphere:hover {
+    transform: scale(1.03);
+  }
+
+  .snowglobe-sphere.shaking {
+    animation: globeShake 0.65s ease-in-out;
+  }
+
+  @keyframes globeShake {
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    20% { transform: rotate(-10deg) scale(1.05); }
+    40% { transform: rotate(10deg) scale(1.05); }
+    60% { transform: rotate(-7deg) scale(1.03); }
+    80% { transform: rotate(7deg) scale(1.03); }
+  }
+
+  /* 水晶球內雪地與聖誕小屋場景 */
+  .globe-ground {
+    position: absolute;
+    bottom: -14px;
+    left: -10%;
+    width: 120%;
+    height: 82px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #E2E8F0 100%);
+    border-radius: 50% 50% 0 0;
+  }
+
+  .globe-scene {
+    position: absolute;
+    bottom: 46px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    font-size: 56px;
+    z-index: 2;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.35));
+  }
+
+  .snowflake-particle {
+    position: absolute;
+    top: -15px;
+    color: #FFFFFF;
+    font-size: 16px;
+    pointer-events: none;
+    z-index: 3;
+    animation: snowFall linear infinite;
+  }
+
+  @keyframes snowFall {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.95; }
+    100% { transform: translateY(300px) rotate(360deg); opacity: 0.2; }
+  }
+
+  .globe-base {
+    width: 210px;
+    height: 48px;
+    margin-top: -14px;
+    background: linear-gradient(180deg, #991B1B 0%, #5C0F14 100%);
+    border: 3px solid var(--xmas-gold);
+    border-radius: 14px 14px 22px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--xmas-gold);
+    font-size: 0.78em;
+    font-weight: 900;
+    letter-spacing: 1px;
+    z-index: 4;
+    box-shadow: 0 8px 18px rgba(0,0,0,0.45);
+  }
+
+  .health-tip-card {
+    background: rgba(7, 24, 17, 0.82);
+    border: 2px solid var(--xmas-gold);
+    border-radius: 22px;
+    padding: 24px;
+  }
+
+  .health-tip-badge {
+    display: inline-block;
+    background: var(--xmas-gold);
+    color: #1F1300;
+    font-size: 0.78em;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+
+  .health-tip-title {
+    font-size: 1.25em;
+    font-weight: 900;
+    color: var(--xmas-mint);
+    margin-bottom: 10px;
+  }
+
+  .health-tip-content {
+    font-size: 0.96em;
+    color: #FFFFFF;
+    margin-bottom: 18px;
+    line-height: 1.7;
+  }
+
+  /* ====== 簡單圖片與文字配對遊戲 ====== */
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 780px;
+    margin: 0 auto;
+  }
+
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .match-col-title {
+    text-align: center;
+    font-size: 0.88em;
+    font-weight: 800;
+    color: var(--xmas-gold);
+    margin-bottom: 4px;
+  }
+
+  .match-item {
+    min-height: 82px;
+    border-radius: 18px;
+    background: #0B281C;
+    border: 2.5px solid rgba(251, 191, 36, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 16px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.2s ease;
+  }
+
+  .match-item.pic-item {
+    font-size: 2.3em;
+  }
+
+  .match-item.text-item {
+    font-size: 1.15em;
+    font-weight: 900;
+    color: #FFFFFF;
+  }
+
+  .match-item.selected {
+    background: rgba(251, 191, 36, 0.25);
+    border-color: var(--xmas-gold);
+    transform: scale(1.03);
+    box-shadow: 0 0 18px rgba(251, 191, 36, 0.5);
+  }
+
+  .match-item.matched {
+    background: rgba(52, 211, 153, 0.25);
+    border-color: var(--xmas-mint);
+    color: #A7F3D0;
+    cursor: default;
+  }
+
+  /* ====== MODULE 03: 葉奶奶與畇爺爺健康看板 ====== */
+  .elder-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .elder-tab {
+    min-height: 54px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    font-size: 0.95em;
+    font-weight: 800;
+    cursor: pointer;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .elder-tab.active {
+    background: linear-gradient(90deg, var(--xmas-red), #B91C1C);
+    border-color: var(--xmas-gold);
+    box-shadow: 0 4px 18px rgba(217, 43, 58, 0.45);
+  }
+
+  .elder-profile-card {
+    background: rgba(7, 24, 17, 0.85);
+    border: 1.5px solid rgba(251, 191, 36, 0.35);
+    border-radius: 22px;
+    padding: 24px;
+  }
+
+  .elder-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    margin-bottom: 20px;
+  }
+
+  .elder-identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .elder-avatar {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--xmas-gold), #D97706);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    border: 3px solid #FEF3C7;
+  }
+
+  .cms-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    padding: 3px 12px;
+    border-radius: 8px;
+    font-size: 0.72em;
+    font-weight: 700;
+    margin-left: 8px;
+  }
+
+  .status-pill {
+    display: inline-block;
+    background: rgba(52, 211, 153, 0.2);
+    color: #6EE7B7;
+    border: 1px solid var(--xmas-mint);
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 0.72em;
+    font-weight: 700;
+    margin-left: 6px;
+  }
+
+  .vitals-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .vital-box {
+    background: rgba(18, 51, 37, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 18px;
+    padding: 18px;
+  }
+
+  .vital-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82em;
+    margin-bottom: 10px;
+  }
+
+  .vital-tag {
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-size: 0.85em;
+    font-weight: 800;
+    background: rgba(251, 191, 36, 0.2);
+    color: var(--xmas-gold);
+  }
+
+  .vital-number {
+    font-size: 1.55em;
+    font-weight: 900;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+
+  .vital-sub {
+    font-size: 0.76em;
+    color: var(--text-muted);
+  }
+
+  .care-log-box {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 18px;
+    padding: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .care-log-item {
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.15);
+    font-size: 0.88em;
+  }
+  .care-log-item:last-child { border-bottom: none; }
+
+  /* 彈窗 Modal */
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 12, 8, 0.84);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal-card {
+    background: #123325;
+    border: 2px solid var(--xmas-gold);
+    border-radius: 24px;
+    padding: 26px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .form-group label {
+    font-size: 0.85em;
+    font-weight: 800;
+    color: var(--xmas-gold);
+  }
+
+  .form-control {
+    min-height: 52px;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    background: #071811;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 0.9em;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82em;
+    margin-top: 24px;
+  }
+
+  footer a {
+    color: var(--xmas-gold);
+    text-decoration: none;
+    font-weight: 800;
+  }
+</style>
+</head>
+<body>
+<div class="bg-snow"></div>
+
+<div class="container">
+  <!-- 頂部控制列 -->
+  <header class="top-bar">
+    <div class="brand-area">
+      <div class="brand-logo">🎄</div>
+      <div class="brand-title">
+        <h1>芷均聖誕雪球村 - AI 智慧樂齡賦能中心</h1>
+        <p>溫暖聖誕健康守護・葉奶奶 & 畇爺爺專屬日照園地</p>
+      </div>
+    </div>
+
+    <div class="a11y-controls">
+      <button class="btn btn-outline" id="fontToggleBtn" onclick="toggleFontSize()">🔍 特大字體：關</button>
+      <button class="btn btn-outline" id="voiceToggleBtn" onclick="toggleVoice()">🔊 國語語音：開</button>
+      <a class="btn btn-outline" href="https://github.com/bonnie960723-ship-it/hp" target="_blank">🐙 GitHub 儲存庫</a>
+      <button class="btn btn-gold" onclick="exportSiteHTML()">💾 匯出 index.html</button>
+    </div>
+  </header>
+
+  <!-- AI 聖誕小精靈助手 -->
+  <section class="ai-companion">
+    <div class="ai-avatar-wrap">
+      <div class="ai-avatar">🎅</div>
+      <div>
+        <div class="ai-speech-label">AI 聖誕小精靈・語音陪玩助手</div>
+        <div class="ai-speech-text" id="aiSpeechText">聖誕快樂！歡迎葉奶奶、畇爺爺來到芷均聖誕雪球村，快點一下水晶球搖一搖吧！</div>
+      </div>
+    </div>
+    <button class="btn btn-red" onclick="speakCurrentMessage()">🗣️ 再唸一次給我聽</button>
+  </section>
+
+  <!-- MODULE 01: 主頁面魔法聖誕水晶球 + 每日健康小知識 -->
+  <section class="module-section">
+    <span class="module-badge">MODULE 01 ・ 魔法下雪聖誕水晶球</span>
+    <div class="section-header">
+      <div>
+        <h2>搖一搖聖誕水晶球・跳出每日健康小知識</h2>
+        <p>點擊水晶球或按下「搖一搖」按鈕，看雪花紛飛並聽小精靈分享冬日保健秘訣！</p>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-size:0.8em; color:var(--xmas-gold); font-weight:800;">聖誕星星總積分</div>
+        <div style="font-size:1.8em; font-weight:900; color:var(--xmas-mint);" id="starScoreDisplay">0 顆星</div>
+      </div>
+    </div>
+
+    <div class="snowglobe-hero">
+      <!-- 水晶球本體 -->
+      <div class="globe-wrapper">
+        <div class="snowglobe-sphere" id="snowGlobe" onclick="shakeSnowGlobe()" title="點我搖一搖水晶球！">
+          <div id="snowFlakesLayer"></div>
+          <div class="globe-scene">
+            <span>🎄</span>
+            <span>🏠</span>
+            <span>⛄</span>
+          </div>
+          <div class="globe-ground"></div>
+        </div>
+        <div class="globe-base">❄️ 芷均聖誕雪球村 ❄️</div>
+      </div>
+
+      <!-- 跳出的每日健康小知識卡片 -->
+      <div class="health-tip-card">
+        <span class="health-tip-badge" id="tipNumberBadge">✨ 今日健康小知識 #1</span>
+        <div class="health-tip-title" id="tipTitle">🧣 冬天起床慢半拍，暖身護心最安全</div>
+        <div class="health-tip-content" id="tipContent">
+          早上醒來先在被窩裡動動手腳、伸展一下，坐床邊 1 分鐘再慢慢站起來，穿上保暖背心與襪子，可以預防頭暈與血壓波動喔！
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:12px;">
+          <button class="btn btn-gold" onclick="shakeSnowGlobe()">❄️ 搖一搖水晶球看下一則</button>
+          <button class="btn btn-outline" onclick="speakCurrentTip()">🔊 朗讀這則小知識</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 02: 簡單圖片與文字配對遊戲 -->
+  <section class="module-section">
+    <span class="module-badge">MODULE 02 ・ 聖誕圖文連連看小遊戲</span>
+    <div class="section-header">
+      <div>
+        <h2>簡單圖片與文字配對</h2>
+        <p>先點選左邊的「可愛圖片」，再點選右邊對應的「中文名稱」，輕鬆配對拿星星！</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="initMatchGame('xmas')">🎄 聖誕溫馨配對 (4組)</button>
+        <button class="btn btn-mint" onclick="initMatchGame('winter')">🧣 冬日健康配對 (6組)</button>
+      </div>
+    </div>
+
+    <div class="match-board">
+      <div class="match-col">
+        <div class="match-col-title">👈 第一步：點選圖片</div>
+        <div id="matchPicCol" style="display:flex; flex-direction:column; gap:14px;"></div>
+      </div>
+      <div class="match-col">
+        <div class="match-col-title">👉 第二步：點選對應文字</div>
+        <div id="matchTextCol" style="display:flex; flex-direction:column; gap:14px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODULE 03: 葉奶奶 & 畇爺爺 家屬健康看板與照護聯絡簿 -->
+  <section class="module-section">
+    <span class="module-badge">MODULE 03 ・ 家屬健康看板與照護聯絡簿</span>
+    <div class="section-header">
+      <div>
+        <h2>葉奶奶 & 畇爺爺・每日生理觀察日誌</h2>
+        <p>支援照護團隊與家屬切換長輩個案、更新每日生理數值與觀察日誌（自動儲存於瀏覽器）。</p>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-red" onclick="openAddElderModal()">👤 +新增長輩個案</button>
+        <button class="btn btn-outline" onclick="exportSiteHTML()">💾 匯出最新網頁檔</button>
+      </div>
+    </div>
+
+    <div class="elder-tabs" id="elderTabsContainer"></div>
+    <div class="elder-profile-card" id="elderProfileCard"></div>
+  </section>
+
+  <footer>
+    <p>© 2026 芷均聖誕雪球村 - AI 智慧樂齡賦能中心 ｜ 溫暖守護葉奶奶與畇爺爺</p>
+    <p style="margin-top:6px;">GitHub 專案儲存庫：<a href="https://github.com/bonnie960723-ship-it/hp" target="_blank">github.com/bonnie960723-ship-it/hp</a></p>
+  </footer>
+</div>
+
+<!-- 彈窗：更新生理數值 -->
+<div class="modal-backdrop" id="updateVitalsModal">
+  <div class="modal-card">
+    <h3 style="margin-bottom:14px; color:var(--xmas-gold);">📋 更新今日生理數值與觀察日誌</h3>
+    <form onsubmit="saveVitalsUpdate(event)">
+      <div class="form-group">
+        <label>晨間血壓 (mmHg)</label>
+        <input type="text" class="form-control" id="editBp" required>
+      </div>
+      <div class="form-group">
+        <label>靜止心率 (bpm)</label>
+        <input type="number" class="form-control" id="editHr" required>
+      </div>
+      <div class="form-group">
+        <label>園區步數 (步)</label>
+        <input type="number" class="form-control" id="editSteps" required>
+      </div>
+      <div class="form-group">
+        <label>今日飲水量 (cc)</label>
+        <input type="number" class="form-control" id="editWater" required>
+      </div>
+      <div class="form-group">
+        <label>新增今日照護觀察紀錄</label>
+        <input type="text" class="form-control" id="editNewLog" placeholder="例如：今天搖了聖誕水晶球很開心，圖文配對全部答對！">
+      </div>
+      <div style="display:flex; gap:12px; justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('updateVitalsModal')">取消</button>
+        <button type="submit" class="btn btn-gold">儲存更新 ✓</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 彈窗：新增長輩個案 -->
+<div class="modal-backdrop" id="addElderModal">
+  <div class="modal-card">
+    <h3 style="margin-bottom:14px; color:var(--xmas-gold);">👤 新增長輩健康個案</h3>
+    <form onsubmit="saveNewElder(event)">
+      <div class="form-group">
+        <label>長輩稱謂與姓名</label>
+        <input type="text" class="form-control" id="newElderName" placeholder="例如：陳奶奶" required>
+      </div>
+      <div class="form-group">
+        <label>年齡</label>
+        <input type="number" class="form-control" id="newElderAge" value="77" required>
+      </div>
+      <div class="form-group">
+        <label>長照等級 (CMS)</label>
+        <select class="form-control" id="newElderCms">
+          <option value="CMS 第 2 級">CMS 第 2 級</option>
+          <option value="CMS 第 3 級">CMS 第 3 級</option>
+          <option value="CMS 第 4 級" selected>CMS 第 4 級</option>
+          <option value="CMS 第 5 級">CMS 第 5 級</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>專責照服員</label>
+        <input type="text" class="form-control" id="newElderCaregiver" value="芷均 照護小幫手" required>
+      </div>
+      <div style="display:flex; gap:12px; justify-content:flex-end;">
+        <button type="button" class="btn btn-outline" onclick="closeModal('addElderModal')">取消</button>
+        <button type="submit" class="btn btn-red">建立個案 ✓</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  // ====== 無障礙與國語語音系統 ======
+  let voiceEnabled = true;
+  let currentSpeech = "聖誕快樂！歡迎葉奶奶、畇爺爺來到芷均聖誕雪球村，快點一下水晶球搖一搖吧！";
+  let starScore = 0;
+
+  function addStars(n) {
+    starScore += n;
+    document.getElementById("starScoreDisplay").textContent = starScore + " 顆星";
+  }
+
+  function setAiMessage(msg, shouldSpeak = true) {
+    currentSpeech = msg;
+    document.getElementById("aiSpeechText").textContent = msg;
+    if (shouldSpeak && voiceEnabled) speakText(msg);
+  }
+
+  function speakText(text) {
+    if (!voiceEnabled || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "zh-TW";
+    utter.rate = 0.92;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speakCurrentMessage() {
+    speakText(currentSpeech);
+  }
+
+  function toggleFontSize() {
+    const isLarge = document.body.classList.toggle("large-font");
+    document.getElementById("fontToggleBtn").textContent = isLarge ? "🔍 特大字體：開" : "🔍 特大字體：關";
+    setAiMessage(isLarge ? "已為您切換為特大字體，看得更清楚囉！" : "已切換為標準大字體。");
+  }
+
+  function toggleVoice() {
+    voiceEnabled = !voiceEnabled;
+    document.getElementById("voiceToggleBtn").textContent = voiceEnabled ? "🔊 國語語音：開" : "🔇 國語語音：關";
+    if (voiceEnabled) speakText("國語語音朗讀已開啟");
+  }
+
+  // ====== 魔法聖誕水晶球與每日健康小知識 ======
+  const healthTips = [
+    {
+      title: "🧣 冬天起床慢半拍，暖身護心最安全",
+      content: "早上醒來先在被窩裡動動手腳、伸展一下，坐床邊 1 分鐘再慢慢站起來，穿上保暖背心與襪子，可以預防頭暈與血壓波動喔！"
+    },
+    {
+      title: "💧 天冷不口渴也要記得喝溫開水",
+      content: "冬天流汗少容易忘記喝水，建議每小時喝幾口溫開水，不僅能保護喉嚨，也能讓血液循環更順暢、預防便秘！"
+    },
+    {
+      title: "☀️ 趁著中午暖陽散步 20 分鐘",
+      content: "中午氣溫最溫暖時到戶外曬曬太陽、散散步，能幫助身體合成維生素 D，讓骨頭更勇健、晚上也更好睡覺！"
+    },
+    {
+      title: "🍲 聖誕大餐暖胃吃法：先菜再肉好消化",
+      content: "天氣冷吃火鍋或溫補料理時，先吃溫熱蔬菜與豆腐，再吃魚肉和主食，細嚼慢嚥七分飽，腸胃最舒服！"
+    },
+    {
+      title: "🤲 雙手搓熱按按耳朵與膝蓋",
+      content: "看電視或休息時，把雙手搓熱輕輕揉揉耳朵和膝蓋周圍，能促進末梢血液循環，手腳就不會冰冷囉！"
+    }
+  ];
+  let currentTipIdx = 0;
+
+  function renderSnowflakes(fastMode = false) {
+    const layer = document.getElementById("snowFlakesLayer");
+    layer.innerHTML = "";
+    const count = fastMode ? 36 : 18;
+    const symbols = ["❄️", "❅", "❆", "•"];
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement("div");
+      flake.className = "snowflake-particle";
+      flake.textContent = symbols[i % symbols.length];
+      flake.style.left = Math.random() * 95 + "%";
+      flake.style.fontSize = (12 + Math.random() * 10) + "px";
+      const dur = fastMode ? (1.4 + Math.random() * 1.4) : (3.2 + Math.random() * 2.8);
+      flake.style.animationDuration = dur + "s";
+      flake.style.animationDelay = (-Math.random() * 3) + "s";
+      layer.appendChild(flake);
+    }
+  }
+
+  function shakeSnowGlobe() {
+    const globe = document.getElementById("snowGlobe");
+    globe.classList.remove("shaking");
+    void globe.offsetWidth;
+    globe.classList.add("shaking");
+
+    renderSnowflakes(true);
+    setTimeout(() => renderSnowflakes(false), 3200);
+
+    currentTipIdx = (currentTipIdx + 1) % healthTips.length;
+    const tip = healthTips[currentTipIdx];
+    document.getElementById("tipNumberBadge").textContent = `✨ 今日健康小知識 #${currentTipIdx + 1}`;
+    document.getElementById("tipTitle").textContent = tip.title;
+    document.getElementById("tipContent").textContent = tip.content;
+    addStars(1);
+    setAiMessage(`水晶球下雪囉！${tip.title.replace(/^[^\s]+\s/, "")}。${tip.content}`);
+  }
+
+  function speakCurrentTip() {
+    const tip = healthTips[currentTipIdx];
+    speakText(`${tip.title.replace(/^[^\s]+\s/, "")}。${tip.content}`);
+  }
+
+  // ====== 簡單圖片與文字配對遊戲 ======
+  const matchDecks = {
+    xmas: [
+      { id: "tree", pic: "🎄", text: "聖誕樹" },
+      { id: "santa", pic: "🎅", text: "聖誕老公公" },
+      { id: "snowman", pic: "⛄", text: "可愛雪人" },
+      { id: "gift", pic: "🎁", text: "聖誕禮物" }
+    ],
+    winter: [
+      { id: "scarf", pic: "🧣", text: "保暖圍巾" },
+      { id: "tea", pic: "🍵", text: "熱呼呼溫茶" },
+      { id: "sun", pic: "☀️", text: "溫暖太陽" },
+      { id: "socks", pic: "🧦", text: "毛茸茸襪子" },
+      { id: "soup", pic: "🍲", text: "營養熱湯" },
+      { id: "walk", pic: "🚶", text: "快樂散步" }
+    ]
+  };
+
+  let currentDeckMode = "xmas";
+  let selectedPicId = null;
+  let selectedTextId = null;
+  let matchedSet = new Set();
+
+  function initMatchGame(mode) {
+    currentDeckMode = mode;
+    selectedPicId = null;
+    selectedTextId = null;
+    matchedSet = new Set();
+    const list = matchDecks[mode];
+
+    const picCol = document.getElementById("matchPicCol");
+    const textCol = document.getElementById("matchTextCol");
+    picCol.innerHTML = "";
+    textCol.innerHTML = "";
+
+    const shuffledPics = [...list].sort(() => Math.random() - 0.5);
+    const shuffledTexts = [...list].sort(() => Math.random() - 0.5);
+
+    shuffledPics.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "match-item pic-item";
+      div.dataset.id = item.id;
+      div.textContent = item.pic;
+      div.onclick = () => selectPic(div, item);
+      picCol.appendChild(div);
+    });
+
+    shuffledTexts.forEach(item => {
+      const div = document.createElement("div");
+      div.className = "match-item text-item";
+      div.dataset.id = item.id;
+      div.textContent = item.text;
+      div.onclick = () => selectText(div, item);
+      textCol.appendChild(div);
+    });
+
+    setAiMessage(mode === "xmas" ? "開始聖誕溫馨配對！先點左邊圖片，再點右邊文字喔！" : "開始冬日健康配對！找出圖片與文字的好朋友吧！");
+  }
+
+  function selectPic(el, item) {
+    if (matchedSet.has(item.id)) return;
+    document.querySelectorAll(".pic-item").forEach(d => d.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedPicId = item.id;
+    speakText(item.text);
+    checkMatchPair();
+  }
+
+  function selectText(el, item) {
+    if (matchedSet.has(item.id)) return;
+    document.querySelectorAll(".text-item").forEach(d => d.classList.remove("selected"));
+    el.classList.add("selected");
+    selectedTextId = item.id;
+    speakText(item.text);
+    checkMatchPair();
+  }
+
+  function checkMatchPair() {
+    if (!selectedPicId || !selectedTextId) return;
+    const picEl = document.querySelector(`.pic-item[data-id="${selectedPicId}"]`);
+    const textEl = document.querySelector(`.text-item[data-id="${selectedTextId}"]`);
+
+    if (selectedPicId === selectedTextId) {
+      matchedSet.add(selectedPicId);
+      picEl.classList.remove("selected");
+      textEl.classList.remove("selected");
+      picEl.classList.add("matched");
+      textEl.classList.add("matched");
+      textEl.textContent = "✓ " + textEl.textContent;
+      selectedPicId = null;
+      selectedTextId = null;
+      addStars(2);
+
+      if (matchedSet.size === matchDecks[currentDeckMode].length) {
+        setAiMessage("太棒了！全部圖片和文字都配對成功，獲得聖誕星星獎勵！");
+      } else {
+        setAiMessage("答對了！好厲害，繼續配對下一組吧！", false);
+      }
+    } else {
+      setAiMessage("這兩個不太一樣喔，再看仔細一點試試看！", false);
+      setTimeout(() => {
+        picEl.classList.remove("selected");
+        textEl.classList.remove("selected");
+        selectedPicId = null;
+        selectedTextId = null;
+      }, 650);
+    }
+  }
+
+  // ====== MODULE 03: 葉奶奶 & 畇爺爺健康看板 ======
+  const STORAGE_KEY = "zhijun_xmas_snowglobe_elders_v1";
+  const defaultElders = [
+    {
+      id: "elder-ye",
+      name: "葉奶奶",
+      age: 78,
+      cms: "CMS 第 4 級",
+      status: "今日已報到・精神愉悅",
+      group: "芷均聖誕雪球村・馴鹿班",
+      caregiver: "芷均 照護小幫手",
+      bp: "122 / 74",
+      hr: 70,
+      spo2: 98,
+      steps: 3560,
+      water: 1400,
+      syncTime: "今日 16:20",
+      logs: [
+        "15:40 葉奶奶搖了 3 次聖誕水晶球，聽完冬日暖身小知識直誇水晶球好漂亮！",
+        "14:20 完成「聖誕溫馨配對」4 組圖文連連看，反應清晰、笑容滿面。",
+        "12:00 營養午餐攝取 95%，溫開水飲用達標，血壓心跳平穩。"
+      ]
+    },
+    {
+      id: "elder-yun",
+      name: "畇爺爺",
+      age: 80,
+      cms: "CMS 第 3 級",
+      status: "今日已報到・活力十足",
+      group: "芷均聖誕雪球村・馴鹿班",
+      caregiver: "芷均 照護小幫手",
+      bp: "126 / 78",
+      hr: 68,
+      spo2: 99,
+      steps: 4280,
+      water: 1550,
+      syncTime: "今日 16:25",
+      logs: [
+        "15:50 畇爺爺挑戰 6 組「冬日健康配對」一次過關，還跟大家分享冬天散步心得！",
+        "12:15 午餐全部吃完，午休精神飽滿。",
+        "09:50 上午園區散步 35 分鐘，步態穩健有精神。"
+      ]
+    }
+  ];
+
+  function loadElders() {
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) return JSON.parse(saved);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(defaultElders));
+  }
+
+  let eldersData = loadElders();
+  let selectedElderIndex = 0;
+
+  function saveElders() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(eldersData)); } catch (e) {}
+  }
+
+  function renderEldersUI() {
+    const tabsEl = document.getElementById("elderTabsContainer");
+    tabsEl.innerHTML = "";
+    eldersData.forEach((elder, index) => {
+      const btn = document.createElement("button");
+      btn.className = "elder-tab" + (index === selectedElderIndex ? " active" : "");
+      btn.innerHTML = `${elder.name.includes("爺") ? "👴" : "👵"} ${elder.name}`;
+      btn.onclick = () => {
+        selectedElderIndex = index;
+        renderEldersUI();
+        setAiMessage(`已切換至${elder.name}的今日健康觀察日誌。`, false);
+      };
+      tabsEl.appendChild(btn);
+    });
+
+    const cur = eldersData[selectedElderIndex];
+    const card = document.getElementById("elderProfileCard");
+    card.innerHTML = `
+      <div class="elder-top-row">
+        <div class="elder-identity">
+          <div class="elder-avatar">${cur.name.includes("爺") ? "👴" : "👵"}</div>
+          <div>
+            <div style="font-size:1.3em; font-weight:900;">
+              ${cur.name} (${cur.age}歲)
+              <span class="cms-badge">${cur.cms}</span>
+              <span class="status-pill">● ${cur.status}</span>
+            </div>
+            <div style="font-size:0.82em; color:var(--text-muted); margin-top:4px;">
+              ${cur.group} ｜ 專責照服員：${cur.caregiver}
+            </div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="openUpdateVitalsModal()">📝 更新生理數值</button>
+          <div style="font-size:0.75em; color:var(--text-muted); text-align:right;">
+            數據同步時間<br><strong style="color:#FFFFFF;">${cur.syncTime} (已存於本機)</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="vitals-grid">
+        <div class="vital-box">
+          <div class="vital-header"><span>💗 晨間血壓</span><span class="vital-tag">正常穩定</span></div>
+          <div class="vital-number">${cur.bp} <span style="font-size:0.55em; font-weight:600;">mmHg</span></div>
+          <div class="vital-sub">收縮壓 / 舒張壓</div>
+        </div>
+        <div class="vital-box">
+          <div class="vital-header"><span>💓 靜止心率</span><span class="vital-tag">平穩</span></div>
+          <div class="vital-number">${cur.hr} <span style="font-size:0.55em; font-weight:600;">bpm</span></div>
+          <div class="vital-sub">血氧濃度 SpO2：${cur.spo2}%</div>
+        </div>
+        <div class="vital-box">
+          <div class="vital-header"><span>🚶 園區步數</span><span class="vital-tag">達標</span></div>
+          <div class="vital-number">${Number(cur.steps).toLocaleString()} <span style="font-size:0.55em; font-weight:600;">步</span></div>
+          <div class="vital-sub">聖誕園區暖身散步 35 分鐘</div>
+        </div>
+        <div class="vital-box">
+          <div class="vital-header"><span>💧 飲水與午餐</span><span class="vital-tag">攝取良好</span></div>
+          <div class="vital-number">${Number(cur.water).toLocaleString()} <span style="font-size:0.55em; font-weight:600;">cc</span></div>
+          <div class="vital-sub">溫開水與營養午餐攝取良好</div>
+        </div>
+      </div>
+
+      <div class="care-log-box">
+        <div style="font-weight:900; color:var(--xmas-gold); margin-bottom:10px;">📖 ${cur.name}・今日照護觀察與聖誕互動聯絡簿</div>
+        ${cur.logs.map(line => `<div class="care-log-item">• ${line}</div>`).join("")}
+      </div>
+    `;
+  }
+
+  function openUpdateVitalsModal() {
+    const cur = eldersData[selectedElderIndex];
+    document.getElementById("editBp").value = cur.bp;
+    document.getElementById("editHr").value = cur.hr;
+    document.getElementById("editSteps").value = cur.steps;
+    document.getElementById("editWater").value = cur.water;
+    document.getElementById("editNewLog").value = "";
+    document.getElementById("updateVitalsModal").classList.add("open");
+  }
+
+  function saveVitalsUpdate(e) {
+    e.preventDefault();
+    const cur = eldersData[selectedElderIndex];
+    cur.bp = document.getElementById("editBp").value.trim();
+    cur.hr = parseInt(document.getElementById("editHr").value, 10) || cur.hr;
+    cur.steps = parseInt(document.getElementById("editSteps").value, 10) || cur.steps;
+    cur.water = parseInt(document.getElementById("editWater").value, 10) || cur.water;
+    const now = new Date();
+    const hh = String(now.getHours()).padStart(2, "0");
+    const mm = String(now.getMinutes()).padStart(2, "0");
+    cur.syncTime = `今日 ${hh}:${mm}`;
+    const newLog = document.getElementById("editNewLog").value.trim();
+    if (newLog) cur.logs.unshift(`${hh}:${mm} ${newLog}`);
+    saveElders();
+    renderEldersUI();
+    closeModal("updateVitalsModal");
+    setAiMessage(`已成功更新${cur.name}的今日生理數值與照護日誌！`);
+  }
+
+  function openAddElderModal() {
+    document.getElementById("addElderModal").classList.add("open");
+  }
+
+  function saveNewElder(e) {
+    e.preventDefault();
+    const name = document.getElementById("newElderName").value.trim();
+    const age = parseInt(document.getElementById("newElderAge").value, 10) || 77;
+    const cms = document.getElementById("newElderCms").value;
+    const caregiver = document.getElementById("newElderCaregiver").value.trim();
+    eldersData.push({
+      id: "elder-" + Date.now(),
+      name,
+      age,
+      cms,
+      status: "今日已報到・新建立個案",
+      group: "芷均聖誕雪球村・馴鹿班",
+      caregiver,
+      bp: "120 / 75",
+      hr: 72,
+      spo2: 98,
+      steps: 2600,
+      water: 1300,
+      syncTime: "剛剛建立",
+      logs: [`剛剛完成「${name}」健康檔案建立，歡迎來到芷均聖誕雪球村！`]
+    });
+    selectedElderIndex = eldersData.length - 1;
+    saveElders();
+    renderEldersUI();
+    closeModal("addElderModal");
+    setAiMessage(`已成功建立${name}的健康個案！`);
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  // ====== 匯出最新 index.html ======
+  function exportSiteHTML() {
+    const fullHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    setAiMessage("已為您下載最新的 index.html 檔案，可以直接上傳到 GitHub hp 儲存庫囉！");
+  }
+
+  // 初始化
+  renderSnowflakes(false);
+  initMatchGame("xmas");
+  renderEldersUI();
+</script>
+</body>
+</html>
